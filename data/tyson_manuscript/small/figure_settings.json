@@ -1,0 +1,48 @@
+{
+  "parameters": {
+    "vm": 1.0,
+    "km": 0.1,
+    "k2": 0.03,
+    "k3": 0.1,
+    "ke": 200.0,
+    "pc": 0.1,
+    "jp": 0.05
+  },
+  "domain": {
+    "vp": [
+      0.0,
+      0.06
+    ],
+    "k1": [
+      0.0,
+      6.0
+    ]
+  },
+  "grid_slices": 38,
+  "grid_orbits": 2318,
+  "color_ranges": {
+    "period": [
+      17.709784978590424,
+      26.200105254999905
+    ],
+    "amplitude_M": [
+      0.0007029275994812,
+      3.2124427529559734
+    ]
+  },
+  "color_scale": "Sampled cells intersecting the displayed viewport; separate scales for each figure.",
+  "period_units": "hours",
+  "amplitude": "peak-to-peak mRNA concentration M",
+  "iph": "stationary period with respect to k1 at fixed vp on both heatmaps",
+  "hopf_siph": {
+    "vp": 0.0306982165745802,
+    "k1": 2.420703948169373
+  },
+  "reused_existing_simulations": true,
+  "data_hashes": {
+    "oscillation_grid.csv": "7e80ca18822e7d39d973482ed42402902b92388129f59bfdc676545b33b0de3a",
+    "iph_curves.csv": "41e8bf3d07fed9cdd0a81df0ce91796f6f501704f69fee78eed9cb9a323e7372",
+    "hopf_curve.csv": "19b953f64d1bb7c4ee9ad93206f685377a84470881c219826c57e289297557ea"
+  },
+  "provenance": "Copied manuscript results; data_hashes verify bundled CSV bytes, not current numerical source."
+}

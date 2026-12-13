@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kim-forger-snf-period-homeostasis"
-version = "0.2.0"
-description = "Reproducibility code for period homeostasis computations in the Kim-Forger SNF model."
+version = "0.3.0"
+description = "Reproducibility code for period homeostasis computations in the Kim-Forger SNF and Tyson-Hong-Thron-Novak models."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -16,3 +16,6 @@ dependencies = [
     "jupyter>=1.0",
 ]
 
+
+[tool.setuptools.packages.find]
+where = ["src"]

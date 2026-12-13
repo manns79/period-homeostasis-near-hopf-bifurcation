@@ -1,0 +1,112 @@
+{
+  "parameters": {
+    "vm": 1.0,
+    "km": 0.1,
+    "k2": 0.03,
+    "k3": 0.1,
+    "ke": 200.0,
+    "pc": 0.1,
+    "jp": 0.05
+  },
+  "domain": {
+    "vp": [
+      0,
+      0.6
+    ],
+    "k1": [
+      0,
+      60
+    ]
+  },
+  "grid_slices": 71,
+  "grid_orbits": 4331,
+  "new_slices": 33,
+  "grid_bvp_tolerance": 1e-07,
+  "operating_point": {
+    "vp": 0.5,
+    "k1": 10.0,
+    "period": 24.204197069726273,
+    "amplitude_M": 2.150499672819961,
+    "amplitude_P": 3.237941286909371,
+    "M_max": 2.644423789812008,
+    "M_min": 0.49392411699204697,
+    "log_floquet_multiplier": -34.550433949410184,
+    "max_rms_residual": 9.989251712736387e-10,
+    "boundary_residual": 0.0,
+    "nodes": 5413,
+    "relative_return_residual": 8.284985728838162e-13,
+    "ivp_log_floquet": -34.550433949481324,
+    "floquet_quadrature_error": 7.113953870430123e-11,
+    "hopf_bounds": [
+      {
+        "protein": 0.6904022154259626,
+        "M": 0.8646505110808548,
+        "vp": 0.5000000000000001,
+        "k1": 6.158278355695181,
+        "determinant": 0.10785066958180323
+      },
+      {
+        "protein": 0.06214251506914382,
+        "M": 9.392465110851388,
+        "vp": 0.49999999999989386,
+        "k1": 46.47504204472574,
+        "determinant": 0.9998815550002538
+      }
+    ]
+  },
+  "hopf_siph": {
+    "vp": 0.0306982165745802,
+    "k1": 2.420703948169373
+  },
+  "color_ranges": {
+    "period": [
+      5.7697297997573385,
+      62.07463687612145
+    ],
+    "amplitude_M": [
+      0.0007029275994812,
+      8.621602522606256
+    ]
+  },
+  "period_units": "hours",
+  "amplitude": "peak-to-peak mRNA concentration M",
+  "iph": "period stationarity with respect to k1 at fixed vp",
+  "grid_method": "Periodic collocation with continuation and independent integration seeds; positive single-traversal attracting cycles only.",
+  "iph_method": "Differentiated periodic BVP for lower arms; minimum-M constrained continuation for the sharp upper maximum.",
+  "upper_peak_validation": {
+    "full_period_ivp_failed_vp": [
+      0.24,
+      0.26,
+      0.28,
+      0.3,
+      0.32,
+      0.34,
+      0.36,
+      0.38,
+      0.4,
+      0.42,
+      0.44,
+      0.46,
+      0.48,
+      0.5,
+      0.51,
+      0.52,
+      0.54,
+      0.56,
+      0.58,
+      0.6
+    ],
+    "segmented_defect_max": 4.6103472579160483e-10,
+    "period_refinement_change_max": 2.530377685161511e-09
+  },
+  "limitations": [
+    "The upper period maximum becomes extremely sharp. For listed slices a single full-period IVP does not follow the collocation orbit at floating-point parameter precision; independently initialized short IVPs validate local trajectory defects instead.",
+    "Heatmap colors use sampled grid values; the refined IPH peak can exceed the sampled colorbar maximum in a transition narrower than a pixel."
+  ],
+  "data_hashes": {
+    "oscillation_grid.csv": "06adfe5fb132d93d27a6de006e3502e57f76e72bdf8cfa189ec4a664b4cd8550",
+    "iph_curves.csv": "5a01363b6e64194805696bcb95f867c3ab4dc6338d58485b5049809dec890b06",
+    "hopf_curve.csv": "4aafe93336aec26376215aa527960764a5273abfdf46f3c3b4f3307ad3e3d76b"
+  },
+  "provenance": "Copied manuscript results; data_hashes verify bundled CSV bytes, not current numerical source."
+}

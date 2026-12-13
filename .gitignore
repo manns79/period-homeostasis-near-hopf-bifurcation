@@ -18,5 +18,12 @@ env/
 Thumbs.db
 *:Zone.Identifier
 .vscode/*
-!.vscode/settings.json
 .idea/
+
+# Local reference material, previous workflows, and optional recomputations
+.local/
+/simple_sials_submission.pdf
+/main.pdf
+/Simon2006.pdf
+data/regenerated_kim_forger/
+data/tyson_manuscript/regenerated/

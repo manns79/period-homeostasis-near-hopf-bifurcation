@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "measurement_method": "figure4_fixed_transient",
+  "method": "A-parameterized root solves of T_A=0; common endpoint solves T_A=T_AA=0",
+  "derivative_method": "five-point centered finite differences of simulated periods",
+  "derivative_step": 0.0001,
+  "points_per_arm": 25,
+  "settings": {
+    "initial_condition": [
+      0.01,
+      0.01,
+      0.006
+    ],
+    "t_start": 0.0,
+    "t_end": 80.0,
+    "transient_time": 50.0,
+    "method": "LSODA",
+    "rtol": 1e-09,
+    "atol": 1e-11,
+    "max_step": 0.01,
+    "periods_to_average": 1
+  },
+  "start_K_d": 0.000166,
+  "K_d_bracket": [
+    0.000166,
+    0.000171
+  ],
+  "A_search_bounds": [
+    0.0495754064898928,
+    0.0534876144042435
+  ],
+  "refined_seed_A": [
+    0.050053130292536406,
+    0.05299780654057613
+  ],
+  "fold": {
+    "K_d": 0.00016765748100757523,
+    "A": 0.051863433842035594,
+    "period": 3.678394334450246,
+    "derivative_A": -3.1500727952031107e-09,
+    "derivative_AA": 2.4513724383723453e-05
+  },
+  "validation_slices": [
+    {
+      "K_d": 0.00016763748100757524,
+      "n_A": 161,
+      "A_bounds": [
+        0.050663433842035595,
+        0.053063433842035594
+      ],
+      "iph_count": 2,
+      "iph_A": [
+        0.05169635033248191,
+        0.05202232312583971
+      ]
+    },
+    {
+      "K_d": 0.00016767748100757522,
+      "n_A": 161,
+      "A_bounds": [
+        0.050663433842035595,
+        0.053063433842035594
+      ],
+      "iph_count": 0,
+      "iph_A": []
+    }
+  ],
+  "refinement_checks": [
+    {
+      "run": "half_step",
+      "derivative_step": 5e-05,
+      "settings": {
+        "initial_condition": [
+          0.01,
+          0.01,
+          0.006
+        ],
+        "t_start": 0.0,
+        "t_end": 80.0,
+        "transient_time": 50.0,
+        "method": "LSODA",
+        "rtol": 1e-09,
+        "atol": 1e-11,
+        "max_step": 0.01,
+        "periods_to_average": 1
+      },
+      "fold": {
+        "K_d": 0.00016765747960636925,
+        "A": 0.05186343851487936,
+        "period": 3.678394335076547,
+        "derivative_A": 2.2500519965736503e-09,
+        "derivative_AA": -0.00014447702293788703
+      },
+      "delta_A": 4.672843764708112e-09,
+      "delta_K_d": 1.4012059741663752e-12
+    },
+    {
+      "run": "tight_solver",
+      "derivative_step": 5e-05,
+      "settings": {
+        "initial_condition": [
+          0.01,
+          0.01,
+          0.006
+        ],
+        "t_start": 0.0,
+        "t_end": 80.0,
+        "transient_time": 50.0,
+        "method": "LSODA",
+        "rtol": 1e-11,
+        "atol": 1e-13,
+        "max_step": 0.005,
+        "periods_to_average": 1
+      },
+      "fold": {
+        "K_d": 0.00016765747985133291,
+        "A": 0.05186343117756537,
+        "period": 3.678394334969468,
+        "derivative_A": 1.0184445879228101e-09,
+        "derivative_AA": 2.3684757858670005e-06
+      },
+      "delta_A": 2.6644702277867083e-09,
+      "delta_K_d": 1.1562423110969555e-12
+    }
+  ],
+  "source_sha256": {
+    "model.py": "7729b3636f80a14b4c1bff23ac55708a2010d90185987c7c72c9aa39683a3760",
+    "period.py": "13a3bb62af362a78e9c08fd56856b4f988dce6987d9e1a4887da4cfa7a3e4ded",
+    "continuation.py": "77a22442ed9c7450114fb035f049ef49b71ed74f028c4e8622dcde479b8fc30f"
+  },
+  "original_iph_sha256": "09e19c77ba687c3198d402445b77085815e7ebae1b11894b88e3f7bfc7924533"
+}

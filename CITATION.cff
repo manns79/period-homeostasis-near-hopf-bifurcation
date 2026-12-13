@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the associated paper as below."
 title: "Period Homeostasis Near Hopf Bifurcation"
 type: software
-version: 0.2.0
+version: 0.3.0
 license: BSD-3-Clause
 doi: "10.5281/zenodo.21613689"
 repository-code: "https://github.com/manns79/period-homeostasis-near-hopf-bifurcation"

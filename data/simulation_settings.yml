@@ -18,27 +18,22 @@ periodic_interval:
   margin_absolute: 0.00001
 
 figure4:
-  description: Fixed-K_d slices used to plot period input-output functions.
-  slices:
-    - panel: 4a
-      K_d: 0.00010
-      n_A: 200
-      notes: Two left IPH points visible.
-    - panel: 4b
-      K_d: 0.00015
-      n_A: 200
-      notes: Two left IPH points closer together.
-    - panel: 4c
-      K_d: 0.000165
-      n_A: 200
-      notes: Near coalescence and chair-like behavior.
-    - panel: 4d
-      K_d: 0.00020
-      n_A: 200
-      notes: Two left IPH points have disappeared.
+  description: Trajectories and Table 5 at K_d=1e-5.
+  K_d: 0.00001
+  A_reference: 0.0659
+  A_comparison: 0.11888298361350431
+  A_comparison_display: 0.1189
+
+figure5:
+  description: Period input-output functions; panel e uses the stored chair point.
+  K_d: [0.000009, 0.00001, 0.0001, 0.00015, 0.00016765748100757523, 0.0002]
+  n_A: 200
+  chair_metadata: iph_lower_continuation.json
+  chair_A: 0.051863433842035594
+  notes: Panel e adds the chair A coordinate to the 200-point grid.
 
 iph_scan:
-  description: Uniform fixed-K_d scan used to generate iph_points_all.csv and iph_curves.csv.
+  description: Uniform fixed-K_d scan underlying the heatmaps and iph_curves.csv.
   K_d_first: 0.000001
   K_d_last: 0.000266
   K_d_step: 0.000005
@@ -48,3 +43,58 @@ iph_scan:
 branch_assignment:
   method: nearest_neighbor_in_A
   max_A_jump: 0.01
+
+heatmaps:
+  description: Heatmaps use the previous period calculation, with peak-to-peak M amplitude measured on the same cycle.
+  settings_source: src/kim_forger_snf/period.py:PeriodSettings
+  measurement_method: figure4_fixed_transient
+  initial_condition: [0.01, 0.01, 0.006]
+  solver: LSODA
+  t_start: 0.0
+  t_end: 80.0
+  transient_time: 50.0
+  rtol: 1.0e-9
+  atol: 1.0e-11
+  max_step: 0.01
+  periods_to_average: 1
+  period: first max-to-max interval after transient
+  amplitude: max(M) - min(M) on the same complete max-to-max interval, including endpoints
+  extrema_method: upward_and_downward_crossings_dMdt
+  failed_values: NaN
+  K_d_first: 0.000001
+  K_d_last: 0.000266
+  K_d_step: 0.000005
+  K_d_count: 54
+  n_A: 200
+  margin_fraction: 0.005
+  margin_absolute: 0.00001
+  overlay_source: iph_curves.csv
+  cache: oscillation_grid.csv
+  metadata: oscillation_grid.json
+  HH_xlim: [0.0002, 0.0003]
+  HH_ylim: [0.08, 0.10]
+
+iph_continuation:
+  description: Local extension of the two lower branches using new model simulations and the original period estimator.
+  settings_source: src/kim_forger_snf/period.py:PeriodSettings
+  branches: [1, 3]
+  start_K_d: 0.000166
+  K_d_bracket_width: 0.000005
+  parameterization: solve T_A=0 for K_d at fixed A
+  fold_conditions: T_A=0 and T_AA=0
+  derivative_method: five_point_centered_finite_differences
+  derivative_step_A: 0.0001
+  points_per_arm_including_original_anchor: 25
+  validation_K_d_offset: 0.00000002
+  validation_A_halfwidth: 0.0012
+  validation_n_A: 161
+  outputs: [iph_lower_continuation.csv, iph_lower_continuation_samples.csv, iph_lower_continuation.json]
+  applied_to: global_heatmaps_only
+
+figure6:
+  description: Tyson period and peak-to-peak M amplitude; time in hours.
+  parameters: {vm: 1.0, km: 0.1, k2: 0.03, k3: 0.1, ke: 200.0, pc: 0.1, jp: 0.05}
+  small_window: {vp: [0.0, 0.06], k1: [0.0, 6.0]}
+  large_window: {vp: [0.0, 0.6], k1: [0.0, 60.0]}
+  source: tyson_manuscript/
+  notes: The upper Hopf-connected IPH branch is shown only in the small window.
